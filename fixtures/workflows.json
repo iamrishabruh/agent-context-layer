@@ -1,0 +1,24 @@
+[
+  {
+    "name": "Pilot Launch Compliance",
+    "description": "Standard launch pipeline for customer pilots. Stages must be completed in order; the compliance review gate cannot be skipped.",
+    "stages": ["scoping", "build", "staging", "compliance_review", "customer_kickoff", "live"],
+    "runs": [
+      {
+        "project": "grove",
+        "current_stage": "compliance_review",
+        "status": "blocked",
+        "extra": {
+          "blockers": ["SOC2 controls not yet signed off"],
+          "owner_email": "jordan.kim@northwind.dev"
+        }
+      },
+      {
+        "project": "harbor",
+        "current_stage": "live",
+        "status": "active",
+        "extra": {"owner_email": "alex.lee@northwind.dev"}
+      }
+    ]
+  }
+]

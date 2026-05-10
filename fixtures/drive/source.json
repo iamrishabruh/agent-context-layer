@@ -1,0 +1,6 @@
+{
+  "kind": "drive",
+  "name": "Northwind Drive",
+  "tags": ["internal", "engineering"],
+  "required_role": "engineer"
+}

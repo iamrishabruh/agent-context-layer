@@ -1,0 +1,18 @@
+[
+  {
+    "external_id": "drive-doc-3001",
+    "title": "Grove pilot - architecture overview",
+    "author_email": "sam.rivera@northwind.dev",
+    "body": "Grove pilot architecture: API gateway, ingestion service, and customer-facing dashboard. Shared infra with the harbor migration. Owner is Jordan Kim. Compliance gates: SOC2 logging controls, retention policy review.",
+    "project": "grove",
+    "updated_days_ago": 5
+  },
+  {
+    "external_id": "drive-doc-3002",
+    "title": "Harbor migration playbook (legacy)",
+    "author_email": "alex.lee@northwind.dev",
+    "body": "Reference playbook from the Harbor migration. Most steps are obsolete after the post-launch rewrite. Use only for historical context.",
+    "project": "harbor",
+    "updated_days_ago": 220
+  }
+]

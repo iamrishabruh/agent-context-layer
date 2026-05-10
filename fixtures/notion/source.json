@@ -1,0 +1,6 @@
+{
+  "kind": "notion",
+  "name": "Northwind Notion",
+  "tags": ["internal", "playbooks"],
+  "required_role": "engineer"
+}

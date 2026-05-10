@@ -1,0 +1,34 @@
+[
+  {
+    "external_id": "slack-msg-1001",
+    "channel": "#project-grove",
+    "author_email": "jordan.kim@northwind.dev",
+    "body": "Quick reminder: the Grove pilot is owned by me. Compliance review needs to land before customer kickoff next week.",
+    "project": "grove",
+    "posted_days_ago": 3
+  },
+  {
+    "external_id": "slack-msg-1002",
+    "channel": "#project-grove",
+    "author_email": "sam.rivera@northwind.dev",
+    "body": "I pushed the staging deploy. Integration tests are green. Compliance items are still open in the Notion checklist.",
+    "project": "grove",
+    "posted_days_ago": 2
+  },
+  {
+    "external_id": "slack-msg-1003",
+    "channel": "#general",
+    "author_email": "alex.lee@northwind.dev",
+    "body": "Reminder: external client communications must go through legal.",
+    "project": null,
+    "posted_days_ago": 14
+  },
+  {
+    "external_id": "slack-msg-1004",
+    "channel": "#project-harbor",
+    "author_email": "alex.lee@northwind.dev",
+    "body": "Harbor went live last quarter. Migration playbook is in Drive. Treat as reference material only.",
+    "project": "harbor",
+    "posted_days_ago": 120
+  }
+]

@@ -1,0 +1,67 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-acl}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-acl_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-acl}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-acl} -d ${POSTGRES_DB:-acl}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-acl}:${POSTGRES_PASSWORD:-acl_dev_password}@db:5432/${POSTGRES_DB:-acl}
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-prod}
+      JWT_ALG: ${JWT_ALG:-HS256}
+      JWT_EXPIRE_MINUTES: ${JWT_EXPIRE_MINUTES:-720}
+      MODEL_PROVIDER: ${MODEL_PROVIDER:-mock}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-sonnet-4-5}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-deterministic}
+      EMBEDDING_DIM: ${EMBEDDING_DIM:-384}
+      POLICY_FILE: /app/policies/default_policy.yaml
+      STALE_DOC_DAYS: ${STALE_DOC_DAYS:-90}
+      RETRIEVAL_TOP_K: ${RETRIEVAL_TOP_K:-8}
+      LOW_CONFIDENCE_SCORE: ${LOW_CONFIDENCE_SCORE:-0.30}
+    volumes:
+      - ./policies:/app/policies:ro
+      - ./fixtures:/app/fixtures:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; urllib.request.urlopen('http://localhost:8000/healthz').read()"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+
+volumes:
+  postgres-data:

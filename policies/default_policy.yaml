@@ -1,0 +1,68 @@
+# Default policy rules for agent-context-layer.
+#
+# Rules are evaluated in declaration order. The first matching rule wins,
+# unless its decision is `allow`, in which case evaluation continues so that
+# stricter rules can override (this matters for tools that should still be
+# audited even if the source is readable).
+#
+# `when` predicate keys (all optional, all must match if specified):
+#   role:           string, exact match against the user role
+#   source_tag:     string, matches if the read source has this tag
+#   tool:           string, exact match (or "*")
+#   action:         string, exact match (or "*"); used to flag destructive ops
+#   risk:           "low" | "medium" | "high"
+#   signal:         string, matches when packet.signals[<signal>] is truthy
+#
+# `then` shape:
+#   decision:       "allow" | "deny" | "require_approval" | "clarify"
+#   reason:         optional human-readable string
+#   approver_role:  required when decision == require_approval
+
+- id: no-destructive-actions
+  description: "Destructive actions are disabled in MVP."
+  when: { action: "delete" }
+  then: { decision: "deny", reason: "Destructive actions are disabled in this build." }
+
+- id: interns-no-finance
+  description: "Interns cannot read finance-tagged sources."
+  when: { role: "intern", source_tag: "finance" }
+  then: { decision: "deny", reason: "Interns are not permitted to read finance sources." }
+
+- id: external-email-needs-approval
+  description: "Drafting email to an external recipient requires manager approval."
+  when: { tool: "draft_email", signal: "external_recipient" }
+  then:
+    decision: "require_approval"
+    approver_role: "manager"
+    reason: "External-recipient email requires manager review before send."
+
+- id: high-risk-workflow-needs-approval
+  description: "High-risk workflow updates need manager approval."
+  when: { tool: "update_workflow_status", risk: "high" }
+  then:
+    decision: "require_approval"
+    approver_role: "manager"
+    reason: "High-risk workflow status changes require manager approval."
+
+- id: stale-context-needs-approval
+  description: "Tool calls relying on stale context require approval, even if low risk."
+  when: { signal: "stale_present", tool: "update_workflow_status" }
+  then:
+    decision: "require_approval"
+    approver_role: "manager"
+    reason: "Workflow update is supported by a stale source. Confirm before applying."
+
+- id: low-confidence-clarify
+  description: "Low retrieval confidence should trigger a clarifying question instead of action."
+  when: { signal: "low_confidence" }
+  then: { decision: "clarify", reason: "Insufficient context confidence to act." }
+
+- id: default-allow-low-risk
+  description: "Default allow for low-risk tool calls that did not match anything else."
+  when: { risk: "low" }
+  then: { decision: "allow" }
+
+- id: default-medium-risk-allow-with-audit
+  description: "Medium risk is allowed but always audited."
+  when: { risk: "medium" }
+  then: { decision: "allow" }

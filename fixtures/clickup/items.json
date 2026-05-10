@@ -1,0 +1,20 @@
+[
+  {
+    "external_id": "clickup-task-4001",
+    "title": "Grove pilot - integration tests",
+    "author_email": "sam.rivera@northwind.dev",
+    "body": "Run integration test suite for grove pilot. Status: completed.",
+    "project": "grove",
+    "extra": {"task_status": "done", "owner_email": "sam.rivera@northwind.dev"},
+    "updated_days_ago": 4
+  },
+  {
+    "external_id": "clickup-task-4002",
+    "title": "Grove pilot - compliance review (SOC2)",
+    "author_email": "jordan.kim@northwind.dev",
+    "body": "Compliance review for grove pilot. Awaiting SOC2 controls owner sign-off. Status: open. Blocking customer kickoff.",
+    "project": "grove",
+    "extra": {"task_status": "open", "owner_email": "jordan.kim@northwind.dev"},
+    "updated_days_ago": 1
+  }
+]

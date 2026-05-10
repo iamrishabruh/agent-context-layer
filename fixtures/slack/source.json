@@ -1,0 +1,6 @@
+{
+  "kind": "slack",
+  "name": "Northwind Slack",
+  "tags": ["internal", "communications"],
+  "required_role": "intern"
+}

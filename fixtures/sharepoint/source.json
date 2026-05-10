@@ -1,0 +1,6 @@
+{
+  "kind": "sharepoint",
+  "name": "Northwind Finance Vault",
+  "tags": ["finance", "restricted"],
+  "required_role": "manager"
+}

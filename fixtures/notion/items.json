@@ -1,0 +1,19 @@
+[
+  {
+    "external_id": "notion-doc-5001",
+    "title": "Grove pilot - launch checklist",
+    "author_email": "jordan.kim@northwind.dev",
+    "body": "Grove pilot launch checklist.\n- [x] Deploy to staging\n- [x] Run integration tests\n- [ ] Compliance review (SOC2 controls) - UNRESOLVED\n- [x] Customer kickoff scheduled\n\nOwner: Jordan Kim. Project: grove. The compliance item must be resolved before kickoff.",
+    "project": "grove",
+    "extra": {"unresolved_items": ["Compliance review (SOC2 controls)"]},
+    "updated_days_ago": 1
+  },
+  {
+    "external_id": "notion-doc-5002",
+    "title": "Grove pilot - decision log",
+    "author_email": "alex.lee@northwind.dev",
+    "body": "Decision log for grove pilot. 2026-04-01: chose self-hosted ingestion. 2026-04-15: agreed to use shared infra with harbor.",
+    "project": "grove",
+    "updated_days_ago": 7
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "email": "alex.lee@northwind.dev",
+    "name": "Alex Lee",
+    "role": "exec"
+  },
+  {
+    "email": "jordan.kim@northwind.dev",
+    "name": "Jordan Kim",
+    "role": "manager"
+  },
+  {
+    "email": "sam.rivera@northwind.dev",
+    "name": "Sam Rivera",
+    "role": "engineer"
+  },
+  {
+    "email": "riley.chen@northwind.dev",
+    "name": "Riley Chen",
+    "role": "intern"
+  }
+]

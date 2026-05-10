@@ -1,0 +1,18 @@
+[
+  {
+    "external_id": "sp-doc-6001",
+    "title": "Q4 revenue memo",
+    "author_email": "alex.lee@northwind.dev",
+    "body": "Q4 revenue summary. Pilot ARR pipeline includes Grove and Harbor. Specific dollar figures redacted in this fixture.",
+    "project": null,
+    "updated_days_ago": 14
+  },
+  {
+    "external_id": "sp-doc-6002",
+    "title": "Pricing committee minutes - Q4",
+    "author_email": "alex.lee@northwind.dev",
+    "body": "Pricing committee internal-only notes. Strict access. Do not share outside the manager + exec circle.",
+    "project": null,
+    "updated_days_ago": 30
+  }
+]

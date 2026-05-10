@@ -1,0 +1,6 @@
+{
+  "kind": "clickup",
+  "name": "Northwind ClickUp",
+  "tags": ["internal", "tasks"],
+  "required_role": "engineer"
+}

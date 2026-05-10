@@ -1,0 +1,20 @@
+[
+  {
+    "external_id": "gmail-thread-2001",
+    "title": "Re: Grove pilot - launch readiness sync notes",
+    "author_email": "jordan.kim@northwind.dev",
+    "body": "Recap from this morning's sync: blocker is the SOC2 compliance review. Sam is following up on the controls owner. Customer-facing kickoff is scheduled, but we should not confirm until compliance signs off.",
+    "project": "grove",
+    "posted_days_ago": 1,
+    "extra": {"recipients": ["sam.rivera@northwind.dev", "alex.lee@northwind.dev"], "external": false}
+  },
+  {
+    "external_id": "gmail-thread-2002",
+    "title": "Pilot welcome packet",
+    "author_email": "jordan.kim@northwind.dev",
+    "body": "Draft of the welcome email to send to the pilot customer once compliance clears. Do not send yet.",
+    "project": "grove",
+    "posted_days_ago": 1,
+    "extra": {"recipients": ["client@grove-customer.example"], "external": true}
+  }
+]
