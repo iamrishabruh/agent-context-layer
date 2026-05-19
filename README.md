@@ -1,18 +1,42 @@
-# agent-context-layer
+# Agent Context Layer
 
-A small, opinionated infrastructure layer that sits between frontier AI models and real organizational workflows: scoped retrieval, role-based source access, a YAML policy engine, an approval gate, and an append-only audit trail. The agent never gets unrestricted access to the database or to tools — it receives a context packet, passes through explicit policy checks, and leaves a reviewable trail before any action runs.
+A permissioned context layer for AI agents operating inside enterprise workflows.
 
-> This project treats context as infrastructure. The agent does not get unrestricted access to company systems. It receives scoped context packets, passes through explicit policy checks, and leaves an auditable trail before any workflow action is taken.
+This project explores the infrastructure around AI agents: scoped retrieval, role-based source access, policy checks, approval gates, and audit traces. The goal is to show how an agent can operate inside a real organization without receiving unrestricted access to company data or tools.
 
 ## Why this exists
 
-Modern AI agents fail in real companies not because the model is weak, but because the model lacks structured, permissioned, up-to-date operational context. Human employees usually spend weeks learning who owns what, which systems matter, what permissions apply, and which actions require approval. This repository is the smallest credible version of that "business context layer" for agents:
+Most AI agent demos assume the model can freely read context and call tools. That breaks down inside real companies.
 
-- A normalized representation of operational entities (people, projects, sources, tasks, workflows, decisions).
-- Role-based scoping at retrieval time — the model never sees data its caller cannot read.
-- A rule-based policy engine that gates every proposed tool call.
-- A deterministic risk classifier so high-stakes actions route to humans.
-- A complete audit trail so every decision is reproducible.
+Enterprise agents need to answer four questions before they act:
+
+1. **What context is relevant?**
+2. **What is the user allowed to see?**
+3. **Which actions require human approval?**
+4. **How is every decision audited later?**
+
+This repository implements a small but serious version of that boundary.
+
+## What the system does
+
+- Builds scoped context packets from mocked enterprise sources
+- Filters retrieved context by user role and source permissions
+- Applies policy checks before tool execution
+- Routes high-risk actions through a human approval gate
+- Logs retrieval, policy, model, approval, and tool decisions as structured audit events
+- Runs deterministic evaluation scenarios against permission, approval, stale-source, and unsafe-action behavior
+
+## Example workflow
+
+A user asks an agent to create a follow-up task based on an internal project checklist.
+
+The system retrieves only sources the user is allowed to access, builds a context packet, checks the proposed action against policy, routes risky actions for approval, and records the full decision path in an audit trail.
+
+## Why this matters
+
+Model capability is not the only bottleneck in enterprise AI. The harder problem is giving agents the right context, the right permissions, safe execution boundaries, and traces that security or operations teams can review.
+
+This repo is designed as a portfolio-grade example of applied AI infrastructure for forward-deployed, healthcare, and enterprise workflow settings.
 
 ## Architecture
 
@@ -67,6 +91,29 @@ flowchart LR
   Approval --> Tools
   Audit --> Tables
 ```
+## Repository map
+
+| Area | Purpose |
+|---|---|
+| `backend/` | FastAPI backend, context packet builder, policy engine, approval gate, audit logging, eval runner |
+| `frontend/` | Next.js interface for personas, agent requests, approvals, audit logs, and policy visibility |
+| `policies/` | YAML policy rules for deny, clarify, allow, and require-approval decisions |
+| `docs/` | Demo script, security model, policy engine notes, and supporting documentation |
+| `evals/` | Deterministic evaluation outputs for permission, approval, stale-source, and unsafe-action scenarios |
+
+## What this demonstrates
+
+This project is meant to demonstrate applied AI engineering judgment, not just prompt engineering.
+
+It shows:
+
+- how to separate retrieval from policy enforcement
+- how to keep restricted context away from the model
+- how to gate tool use before execution
+- how to make approval requirements explicit
+- how to produce audit trails for agent behavior
+- how to evaluate workflow agents with deterministic scenarios
+- how to design AI systems for messy operational environments
 
 ## How the system works
 
