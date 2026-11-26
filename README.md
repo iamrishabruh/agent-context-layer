@@ -1,5 +1,9 @@
 # Agent Context Layer
 
+## Reviewer quick start
+
+**Engineering focus:** permission-aware retrieval, policy enforcement, human approval and auditability. Start with the architecture diagram, then run the offline evaluation suite described below. Compare the engineer and intern personas to observe the access boundary. The demo uses fixtures and deterministic providers; it is not a production security certification.
+
 A permissioned context layer for AI agents operating inside enterprise workflows.
 
 This project explores the infrastructure around AI agents: scoped retrieval, role-based source access, policy checks, approval gates, and audit traces. The goal is to show how an agent can operate inside a real organization without receiving unrestricted access to company data or tools.
