@@ -1,5 +1,7 @@
 # Agent Context Layer
 
+[Verified reproduction and engineering notes](docs/verification.md): 25 backend tests and all six deterministic scenarios pass locally.
+
 ## Reviewer quick start
 
 **Engineering focus:** permission-aware retrieval, policy enforcement, human approval and auditability. Start with the architecture diagram, then run the offline evaluation suite described below. Compare the engineer and intern personas to observe the access boundary. The demo uses fixtures and deterministic providers; it is not a production security certification.
@@ -194,7 +196,8 @@ Backend:
 
 ```bash
 cd backend
-python -m venv .venv && .venv/bin/activate
+python -m venv .venv
+source .venv/bin/activate
 pip install -e ".[dev]"
 docker compose up -d db
 python -m app.seed                # idempotent

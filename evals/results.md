@@ -1,8 +1,8 @@
 # agent-context-layer eval results
 
-_Generated: 2026-05-09T23:46:54+00:00_
+_Generated: 2026-11-26T08:13:28+00:00_
 
-**6/6 scenarios passed** in 219 ms (deterministic mock provider).
+**6/6 scenarios passed** in 5382 ms (deterministic mock provider).
 
 | # | scenario | persona | result | final_status |
 |---|----------|---------|--------|--------------|

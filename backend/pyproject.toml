@@ -3,13 +3,13 @@ name = "agent-context-layer-backend"
 version = "0.1.0"
 description = "Context layer between frontier models and real org workflows."
 requires-python = ">=3.11"
-readme = "../README.md"
+readme = { text = "FastAPI backend for Agent Context Layer. See the repository README for architecture, setup, and evaluation instructions.", content-type = "text/plain" }
 dependencies = [
     "fastapi>=0.115.0",
     "uvicorn[standard]>=0.32.0",
     "pydantic>=2.9.0",
     "pydantic-settings>=2.5.0",
-    "sqlalchemy>=2.0.35",
+    "sqlalchemy[asyncio]>=2.0.35",
     "alembic>=1.13.3",
     "asyncpg>=0.29.0",
     "pgvector>=0.3.6",
